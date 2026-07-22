@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>
+            RECANTO DO CONSTRUTOR — Aluguel de Equipamentos
+        </title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+        <style>
+            :root {
+                --red: #f3f73c;
+                --dark-red: #f9fd02;
+                --black: #0a0a0a;
+                --gold: #fbfbf8;
+                --text: #f5f5f5;
+                --muted: #a8a8a8;
+                --card: rgba(16, 16, 16, 0.94);
+                --border: rgba(10, 10, 10, 0.5);
+                --highlight: rgba(24, 21, 22, 0.28);
+            }
+              
+            
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            span {
+                color:rgba(0, 0, 0, 0.5)
+            }
+
+            body {
+                font-family: "Inter", sans-serif;
+                background:
+                    radial-gradient(
+                        ellipse at 15% 0%,
+                        rgba(200, 16, 46, 0.4) 0%,
+                        transparent 55%
+                    ),
+                    radial-gradient(
+                        ellipse at 85% 100%,
+                        rgba(200, 16, 46, 0.25) 0%,
+                        transparent 50%
+                    ),
+                    linear-gradient(
+                        165deg,
+                        var(--black) 0%,
+                        #1a0508 45%,
+                        var(--black) 100%
+                    );
+                color: var(--text);
+                min-height: 100vh;
+                line-height: 1.55;
+            }
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                background: repeating-linear-gradient(
+                    -45deg,
+                    transparent,
+                    transparent 48px,
+                    rgba(200, 16, 46, 0.035) 48px,
+                    rgba(200, 16, 46, 0.035) 50px
+                );
+                pointer-events: none;
+                z-index: 0;
+            }
+            .container {
+                position: relative;
+                z-index: 1;
+                max-width: 1240px;
+                margin: 0 auto;
+                padding: 1.5rem 1.25rem 4rem;
+            }
+            
+            @media (max-width: 1024px) {
+                .container {
+                    max-width: 100%;
+                    padding: 1.5rem 1rem 3rem;
+                }
+            }
+
+            /* ── Header (Cabeçalho) ── */
+
+            header {
+                display: grid;
+                grid-template-columns: auto 1fr auto;
+                align-items: center;
+                gap: 1.5rem;
+                padding: 2rem 1.5rem;
+                margin-bottom: 1.5rem;
+                background: linear-gradient(
+                    135deg,
+                    var(--red) 0%,
+                    var(--dark-red) 55%,
+                    var(--black) 100%
+                );
+                border-radius: 18px;
+                border: 2px solid var(--gold);
+                box-shadow: 0 10px 40px rgba(200, 16, 46, 0.45);
+            }
+            
+            @media (max-width: 900px) {
+                header {
+                    grid-template-columns: 1fr;
+                    gap: 1rem;
+                    padding: 1.5rem 1rem;
+                }
+            }
+            
+            .header-shield {
+                width: 110px;
+                height: 110px;
+                object-fit: contain;
+                filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+                animation: float 3s ease-in-out infinite;
+                margin: 0 auto;
+            }
+            
+            @media (max-width: 900px) {
+                .header-shield {
+                    width: 80px;
+                    height: 80px;
+                }
+            }
+            @keyframes float {
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-6px);
+                }
+            }
+            .header-center {
+                text-align: center;
+            }
+
+            header h1 {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: clamp(1.8rem, 5vw, 3.2rem);
+                letter-spacing: 0.06em;
+                color: #030303;
+                text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+            }
+
+            header p {
+                font-family: "League Gothic", sans-serif;
+                font-size: clamp(0.8rem, 4vw, 2.2rem);
+                letter-spacing: 0.06em;
+                color: #030303;
+                text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+            }
+
+            header .subtitle {
+                font-size: 0.95rem;
+                color: rgba(1, 1, 1, 0.88);
+                margin-top: 0.35rem;
+            }
+            
+            @media (max-width: 900px) {
+                header .subtitle {
+                    font-size: 0.8rem;
+                }
+            }
+
+            .header-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin-top: 0.75rem;
+                padding: 0.45rem 1.2rem;
+                background: var(--black);
+                border: 2px solid var(--gold);
+                border-radius: 999px;
+                font-weight: 800;
+                font-size: 0.95rem;
+                color: var(--gold);
+                animation: glow 2.5s ease-in-out infinite;
+            }
+            @keyframes glow {
+                0%,
+                100% {
+                    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+                }
+                50% {
+                    box-shadow: 0 0 22px rgba(255, 215, 0, 0.65);
+                }
+            }
+
+            .header-stats {
+                display: flex;
+                flex-direction: column;
+                gap: 0.4rem;
+                font-size: 0.78rem;
+                color: rgba(255, 255, 255, 0.982);
+                text-align: right;
+            }
+            
+            @media (max-width: 900px) {
+                .header-stats {
+                    text-align: center;
+                    font-size: 0.7rem;
+                }
+            }
+
+            .header-stats span {
+                background: rgb(250, 250, 250);
+                padding: 0.3rem 0.6rem;
+                border-radius: 6px;
+                border: 1px solid rgba(255, 215, 0, 0.25);
+            }
+
+            /* ── Hero Section ── */
+            .hero {
+                margin-bottom: 2rem;
+            }
+
+            .hero_grid {
+                display: grid;
+                gap: 2rem;
+                align-items: center;
+            }
+
+            .hero_text {
+                text-align: right;
+            }
+
+            .hero_eyebrow {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                color: var(--red);
+                font-size: 0.9rem;
+                font-weight: 600;
+                margin-bottom: 1rem;
+                text-align: right;
+            }
+
+            .hero_title {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: clamp(2rem, 5vw, 3.5rem);
+                color:#000;
+                margin-bottom: 1rem;
+                letter-spacing: 0.03em;
+                text-align: right;
+            }
+
+            .hero_title span {
+                display: block;
+                color: #050505;
+            }
+
+            .hero_title .text-accent {
+                color: #050505;
+            }
+
+            .hero_text > p {
+                font-size: 2.05rem;
+                color: #050505;
+                margin-bottom: 1.5rem;
+                line-height: 1.6;
+                text-align: right;
+            }
+
+            .hero__cta {
+                display: flex;
+                flex-direction: row;
+                gap: 1rem;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            .hero__trust {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                color: #a0a0a0;
+                font-size: 0.9rem;
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+
+            .hero__message {
+                margin-top: 1rem;
+                text-align: right;
+                color: #d8d8d8;
+            }
+
+            .hero__message small {
+                display: block;
+                font-size: 0.8rem;
+                color: #a0a0a0;
+                margin-top: 0.3rem;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.75rem 1.5rem;
+                border-radius: 10px;
+                border: none;
+                font-weight: 600;
+                cursor: pointer;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                font-size: 0.95rem;
+            }
+
+            .btn--ghost {
+                background: transparent;
+                border: 2px solid var(--red);
+                color: var(--red);
+            }
+
+            .btn--ghost:hover {
+                background: var(--red);
+                color: #000;
+            }
+
+            .btn--lg {
+                padding: 0.85rem 1.8rem;
+                font-size: 1rem;
+            }
+
+            @media (max-width: 900px) {
+                .hero_text {
+                    text-align: center;
+                }
+
+                .hero_eyebrow {
+                    justify-content: center;
+                    text-align: center;
+                }
+
+                .hero_title {
+                    text-align: center;
+                }
+
+                .hero_text > p {
+                    text-align: center;
+                }
+
+                .hero__cta {
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .hero__trust {
+                    justify-content: center;
+                }
+
+                .hero__message {
+                    text-align: center;
+                }
+            }
+
+            @media (max-width: 650px) {
+                .hero__cta {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .whatsapp-float,
+                .btn {
+                    width: 100%;
+                    text-align: center;
+                    justify-content: center;
+                }
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                justify-content: center;
+                margin-bottom: 1.75rem;
+                padding: 0.75rem;
+                background: var(--card);
+                border-radius: 12px;
+                border: 1px solid var(--border);
+                position: sticky;
+                top: 0.5rem;
+                z-index: 100;
+                backdrop-filter: blur(8px);
+            }
+            
+            @media (max-width: 900px) {
+                nav {
+                    margin-bottom: 1.5rem;
+                    padding: 0.7rem;
+                }
+            }
+
+            .menu-toggle {
+                display: none;
+                border: none;
+                background: linear-gradient(90deg, var(--red), var(--dark-red));
+                color: #040404;
+                font-weight: 800;
+                padding: 0.7rem 1rem;
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+            nav a {
+                color: var(--text);
+                text-decoration: none;
+                font-size: 0.82rem;
+                font-weight: 600;
+                padding: 0.45rem 0.85rem;
+                border-radius: 8px;
+                transition:
+                    background 0.2s,
+                    color 0.2s;
+            }
+            
+            @media (max-width: 900px) {
+                nav a {
+                    font-size: 0.75rem;
+                    padding: 0.4rem 0.7rem;
+                }
+            }
+            
+            @media (max-width: 650px) {
+                nav a {
+                    font-size: 0.7rem;
+                    padding: 0.35rem 0.6rem;
+                }
+            }
+
+            nav a:hover,
+            nav a.active {
+                background: var(--red);
+                color: #050505;
+            }
+
+            nav a.fla-link {
+                background: linear-gradient(90deg, var(--red), var(--dark-red));
+                color: var(--gold);
+                border: 1px solid var(--gold);
+            }
+
+            .about-section {
+                margin: 2rem 0 2.5rem;
+                padding: 2rem;
+                background: linear-gradient(135deg, rgba(16, 16, 16, 0.95), rgba(28, 28, 28, 0.92));
+                border: 1px solid rgba(255, 215, 0, 0.2);
+                border-radius: 20px;
+                box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+            }
+            
+            @media (max-width: 900px) {
+                .about-section {
+                    margin: 1.5rem 0;
+                    padding: 1.5rem;
+                }
+            }
+            
+            @media (max-width: 650px) {
+                .about-section {
+                    margin: 1rem 0;
+                    padding: 1rem;
+                    border-radius: 16px;
+                }
+            }
+
+            .about-section .section-tag {
+                display: inline-block;
+                margin-bottom: 0.6rem;
+                padding: 0.4rem 0.8rem;
+                border-radius: 999px;
+                background: rgba(243, 247, 60, 0.12);
+                color: var(--red);
+                font-size: 0.8rem;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+            }
+            
+            @media (max-width: 650px) {
+                .about-section .section-tag {
+                    font-size: 0.7rem;
+                    padding: 0.3rem 0.6rem;
+                }
+            }
+
+            .about-section h2 {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+                color: var(--gold);
+                margin-bottom: 1rem;
+            }
+
+            .about-grid {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr;
+                gap: 1.5rem;
+                align-items: start;
+            }
+            
+            @media (max-width: 900px) {
+                .about-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .about-text p,
+            .about-card p {
+                margin-bottom: 0.9rem;
+                color: #ececec;
+                font-size: 1rem;
+            }
+
+            .about-list {
+                list-style: none;
+                padding: 0;
+                margin-top: 1rem;
+                display: grid;
+                gap: 0.7rem;
+            }
+
+            .about-list li {
+                padding: 0.7rem 0.9rem;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .about-card {
+                padding: 1.2rem;
+                border-radius: 16px;
+                background: linear-gradient(135deg, rgba(243, 247, 60, 0.16), rgba(255, 255, 255, 0.04));
+                border: 1px solid rgba(255, 215, 0, 0.18);
+            }
+
+            .about-card h3 {
+                color: var(--gold);
+                margin-bottom: 0.8rem;
+            }
+
+            .info-section {
+                margin: 0 0 2rem;
+                padding: 2rem;
+                background: linear-gradient(135deg, rgba(10, 10, 10, 0.96), rgba(26, 5, 8, 0.92));
+                border: 1px solid rgba(255, 215, 0, 0.16);
+                border-radius: 20px;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+            }
+            
+            @media (max-width: 900px) {
+                .info-section {
+                    margin: 1.5rem 0;
+                    padding: 1.5rem;
+                }
+            }
+            
+            @media (max-width: 650px) {
+                .info-section {
+                    margin: 1rem 0;
+                    padding: 1rem;
+                    border-radius: 16px;
+                }
+            }
+
+            .info-section h2 {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: clamp(1.6rem, 3vw, 2.2rem);
+                color: var(--gold);
+                margin-bottom: 1rem;
+            }
+
+            .info-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+            }
+            
+            @media (max-width: 650px) {
+                .info-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .info-card {
+                padding: 1.1rem;
+                border-radius: 14px;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .info-card h3 {
+                color: var(--gold);
+                margin-bottom: 0.6rem;
+            }
+
+            .contact-list {
+                list-style: none;
+                display: grid;
+                gap: 0.6rem;
+            }
+
+            .contact-list li {
+                color: #f0f0f0;
+            }
+
+            .contact-link {
+                color: var(--red);
+                font-weight: 700;
+                text-decoration: none;
+            }
+
+            .whatsapp-float {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.6rem;
+                margin-top: 1rem;
+                padding: 0.9rem 1.2rem;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #25d366, #128c7e);
+                color: white;
+                font-weight: 800;
+                text-decoration: none;
+                box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+            }
+
+            .products-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            
+            @media (max-width: 1024px) {
+                .products-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+            
+            @media (max-width: 650px) {
+                .products-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .product-card {
+                padding: 1rem;
+                border-radius: 14px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            }
+
+            .product-card:hover {
+                transform: translateY(-4px);
+                border-color: rgba(255, 215, 0, 0.35);
+                background: rgba(255, 255, 255, 0.09);
+            }
+
+            .product-card img {
+                width: 100%;
+                height: auto;
+                max-height: 270px;
+                object-fit: cover;
+                border-radius: 12px;
+                margin-bottom: 0.9rem;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                aspect-ratio: 16 / 12;
+            }
+            
+            @media (max-width: 650px) {
+                .product-card img {
+                    max-height: 200px;
+                }
+            }
+
+            .product-card h3 {
+                color: var(--gold);
+                margin-bottom: 0.4rem;
+            }
+
+            .offer-banner {
+                margin: 0 0 2rem;
+                padding: 1.2rem 1.4rem;
+                border-radius: 16px;
+                background: linear-gradient(90deg, rgba(243, 247, 60, 0.18), rgba(255, 255, 255, 0.06));
+                border: 1px solid rgba(255, 215, 0, 0.2);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+                animation: fadeUp 0.8s ease both;
+            }
+
+            .offer-banner h3 {
+                color: var(--gold);
+                font-size: 1.2rem;
+                margin-bottom: 0.4rem;
+            }
+
+            .offer-banner p {
+                color: #f1f1f1;
+            }
+
+            @keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(18px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .reveal {
+                animation: fadeUp 0.9s ease both;
+            }
+
+            .back-to-top {
+                position: fixed;
+                right: 1rem;
+                bottom: 1rem;
+                z-index: 999;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 46px;
+                height: 46px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #25d366, #128c7e);
+                color: white;
+                text-decoration: none;
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+                font-size: 1.2rem;
+            }
+
+            .hero-media-row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+                margin-top: 1.2rem;
+            }
+            
+            @media (max-width: 650px) {
+                .hero-media-row {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .hero-media-row img {
+                width: 100%;
+                height: 490px;
+                max-height: 490px;
+                object-fit: cover;
+                border-radius: 16px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+                aspect-ratio: 16 / 10;
+            }
+            
+            @media (max-width: 650px) {
+                .hero-media-row img {
+                    max-height: 300px;
+                }
+            }
+
+              --/ Catalogo /--
+
+            .catalog-section {
+                margin: 2rem 0 2.5rem;
+                padding: 2rem;
+                background: linear-gradient(135deg, rgba(16, 16, 16, 0.95), rgba(28, 28, 28, 0.92));
+                border: 1px solid rgba(255, 215, 0, 0.16);
+                border-radius: 20px;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+            }
+            
+            @media (max-width: 900px) {
+                .catalog-section {
+                    margin: 1.5rem 0;
+                    padding: 1.5rem;
+                }
+            }
+            
+            @media (max-width: 650px) {
+                .catalog-section {
+                    margin: 1rem 0;
+                    padding: 1rem;
+                    border-radius: 16px;
+                }
+            }
+
+            .catalog-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            
+            @media (max-width: 1024px) {
+                .catalog-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+            
+            @media (max-width: 650px) {
+                .catalog-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .catalog-card {
+                padding: 1rem;
+                border-radius: 14px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                transition: transform 0.2s ease, border-color 0.2s ease;
+            }
+
+            .catalog-card img {
+                width: 100%;
+                height: auto;
+                max-height: 280px;
+                object-fit: cover;
+                border-radius: 12px;
+                margin-bottom: 0.9rem;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                aspect-ratio: 16 / 12;
+            }
+            
+            @media (max-width: 650px) {
+                .catalog-card img {
+                    max-height: 200px;
+                }
+            }
+
+            .catalog-card:hover {
+                transform: translateY(-4px);
+                border-color: rgba(255, 215, 0, 0.35);
+            }
+
+            .catalog-card h3 {
+                color: var(--gold);
+                margin-bottom: 0.4rem;
+            }
+
+            .catalog-card p {
+                color: #ececec;
+                font-size: 0.65rem;
+            }
+
+            /* ── Media Section ── */
+            #midia {
+                margin: 2rem 0;
+                padding: 2rem;
+                background: linear-gradient(135deg, rgba(16, 16, 16, 0.95), rgba(28, 28, 28, 0.92));
+                border: 1px solid rgba(255, 215, 0, 0.16);
+                border-radius: 20px;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+                text-align: center;
+            }
+
+            #midia h2 {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: clamp(1.6rem, 3vw, 2.2rem);
+                color: var(--gold);
+                margin-bottom: 1.5rem;
+            }
+
+            #midia .icon {
+                font-size: 1.3em;
+                margin-right: 0.5rem;
+            }
+
+            @media (max-width: 900px) {
+                #midia {
+                    margin: 1.5rem 0;
+                    padding: 1.5rem;
+                }
+            }
+
+            @media (max-width: 650px) {
+                #midia {
+                    margin: 1rem 0;
+                    padding: 1rem;
+                    border-radius: 16px;
+                }
+
+                #midia h2 {
+                    font-size: 1.3rem;
+                }
+            }
+            footer {
+                margin-top: 3rem;
+                padding: 2.5rem 1.5rem;
+                background: linear-gradient(135deg, rgba(16, 16, 16, 0.97), rgba(10, 10, 10, 0.94));
+                border-top: 2px solid rgba(255, 215, 0, 0.2);
+                text-align: center;
+            }
+
+            footer > p {
+                color: var(--muted);
+                font-size: 0.85rem;
+                margin-bottom: 2rem;
+            }
+
+            #footer_content {
+                max-width: 1240px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+                justify-items: center;
+            }
+
+            #footer_contacts {
+                text-align: center;
+            }
+
+            #footer_contacts h2 {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+                color: var(--gold);
+                margin-bottom: 0.8rem;
+            }
+
+            #footer_contacts p {
+                color: #d8d8d8;
+                margin-bottom: 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            #footer_social_midia {
+                display: flex;
+                justify-content: center;
+                gap: 1.5rem;
+                margin-top: 1.2rem;
+            }
+
+            #footer_social_midia a {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                color: var(--red);
+                text-decoration: none;
+                padding: 0.6rem 1rem;
+                border-radius: 8px;
+                background: rgba(255, 215, 0, 0.1);
+                transition: all 0.3s ease;
+            }
+
+            #footer_social_midia a:hover {
+                background: rgba(255, 215, 0, 0.2);
+                transform: translateY(-2px);
+            }
+
+            #footer_social_midia i {
+                font-size: 1.1rem;
+            }
+
+            #footer_contact {
+                text-align: center;
+            }
+
+            #footer_contact h2 {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+                color: var(--gold);
+                margin-bottom: 0.8rem;
+            }
+
+            #footer_contact p {
+                color: #d8d8d8;
+                margin-bottom: 0.4rem;
+                font-size: 0.9rem;
+                font-weight: 600;
+            }
+
+            @media (max-width: 780px) {
+                #footer_content {
+                    grid-template-columns: 1fr;
+                    gap: 1.5rem;
+                }
+
+                footer {
+                    padding: 1.5rem 1rem;
+                    margin-top: 2rem;
+                }
+
+                #footer_social_midia {
+                    gap: 1rem;
+                    flex-wrap: wrap;
+                }
+
+                .about-section,
+                .info-section,
+                .catalog-section {
+                    padding: 1.3rem;
+                    margin: 1.5rem 0;
+                }
+
+                nav {
+                    flex-direction: column;
+                    align-items: stretch;
+                    padding: 0.8rem;
+                }
+
+                .menu-toggle {
+                    display: block;
+                    width: 100%;
+                    font-size: 1rem;
+                }
+
+                nav .nav-links {
+                    display: none;
+                    flex-direction: column;
+                    gap: 0.45rem;
+                    margin-top: 0.6rem;
+                }
+
+                nav.open .nav-links {
+                    display: flex;
+                }
+
+                nav a {
+                    text-align: center;
+                }
+
+                .container {
+                    padding: 1rem 1rem 2rem;
+                }
+
+                .whatsapp-float {
+                    padding: 0.8rem 1rem;
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 650px) {
+                .back-to-top {
+                    width: 40px;
+                    height: 40px;
+                    font-size: 1rem;
+                }
+
+                .offer-banner {
+                    padding: 1rem;
+                    margin: 0 0 1.5rem;
+                }
+
+                .offer-banner h3 {
+                    font-size: 1rem;
+                }
+
+                .product-card,
+                .catalog-card {
+                    padding: 0.8rem;
+                }
+
+                .product-card h3,
+                .catalog-card h3 {
+                    font-size: 0.95rem;
+                }
+
+                .product-card p,
+                .catalog-card p {
+                    font-size: 0.8rem;
+                }
+
+                .hero_title {
+                    font-size: 1.8rem;
+                }
+
+                .btn {
+                    padding: 0.65rem 1.2rem;
+                    font-size: 0.85rem;
+                }
+
+                .btn--lg {
+                    padding: 0.75rem 1.5rem;
+                    font-size: 0.9rem;
+                }
+
+                .whatsapp-float {
+                    padding: 0.7rem 0.9rem;
+                    font-size: 0.85rem;
+                    gap: 0.4rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container" id="top">
+            <header>
+                <img
+                    src="assets/fotos/RECANTO.webp"
+                    alt="Recanto Construtor"
+                    class="header-shield"
+                />
+            <div class="header-center">
+                    <h1>RECANTO DO CONSTRUTOR</h1>
+                    <P> - Aluguel de Equipamentos - </P>
+                    <p class="subtitle">
+                        Rua 19 de Setembro 264 · Centro · Paripueira — AL
+                    </p>
+                    <div class="header-badge">
+                        ★ A SUA LOJA DE EQUIPAMENTOS PARA CONSTRUÇÃO OU REFORMA ★
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <span>ABERTO: Das 07:00h às 11:30h / Das 14:00h às 17:30h</span>
+                    <span>PRONTOS PARA LHE ATENDER!</span>
+                    <span>CONTATOS: (82) 9 8826-5679 / 9 9429-8303</span>
+                </div>
+            </header> 
+            
+            <nav id="main-nav">
+                <button class="menu-toggle" type="button" onclick="document.getElementById('main-nav').classList.toggle('open')">☰ Menu</button>
+                <div class="nav-links">
+                    <a href="#inicio">Início</a>
+                    <a href="#sobre" class="Loja-link">★ Sobre</a>
+                    <a href="#locacao">Equipamentos</a>
+                    <a href="#catalogo">Nosso Catálogo</a>
+                    <a href="#contato">Contato</a>
+                    <a href="#midia">Fotos e Vídeos</a>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+
+        <header id="header" class="header scrolled">
+            <section id="inicio" class="hero">
+                <div class="container hero_grid">
+                    <div class="hero_text reveal is-visible">
+                        <span class="hero_eyebrow"><i class="fa-solid fa-truck-ramp-box"></i> Locação de Equipamentos · <Paripueira><AL></AL></span>
+                            <h1 CLASS="hero_title">
+                                <span>EQUIPAMENTOS</span>
+                                <span class="text-accent">EM GERAL</span>
+                            </h1>
+                            <p>
+                                Betoneiras, Marteletes, Compactador de Solo e Placa Vipratória.
+                                Todos novos e revisados, entrega imediata para nossos clientes.
+                            </p>
+                            <div class="hero__cta">
+                                <a href="https://wa.me/5582994298303?text=Olá,%20gostaria%20de%20mais%20informações!" class="whatsapp-float" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-whatsapp"></i> Solicitar orçamento
+                                </a>
+                                <a href="#produtos" class="btn btn--ghost btn--lg">
+                                    Ver Produtos<i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                            <div class="hero__trust">
+                              <span><i class="fa-solid fa-check"></i> Nossa LOJA física</span>
+                            </div>
+
+                            <div class="hero-media-row reveal is-visible">
+                                <img src="assets/fotos/loja26.webp" alt="Loja Recanto do Construtor">
+                                <img src="assets/fotos/dentro-loja.webp" alt="Loja dentro">
+                            </div>
+                            
+                            <div class="hero__message">
+                                Aguardamos Sua Visita!
+                                <small>Tudo para sua reforma ou construção</small>
+                            </div>
+                            </div>
+                    </div>
+                </div>
+            </section>
+        </header>
+
+        <main>
+            <section class="offer-banner reveal">
+                <h3>Oferta especial da semana</h3>
+                <p>Solicite seu orçamento e garanta condições especiais para locação de equipamentos.</p>
+            </section>
+
+            <section id="sobre" class="about-section reveal">
+                <p class="section-tag">Sobre nós</p>
+                <h2>Quem é a Recanto do Construtor</h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>
+                            A Recanto do Construtor é uma empresa comprometida em oferecer
+                            soluções práticas e confiáveis para quem trabalha com construção,
+                            reforma e manutenção. Nossa missão é facilitar o dia a dia de
+                            clientes e profissionais, com atendimento acolhedor e produtos
+                            de qualidade.
+                        </p>
+                        <p>
+                            Desde o primeiro contato, buscamos transmitir confiança, agilidade
+                            e responsabilidade. Trabalhamos com dedicação para garantir que
+                            cada cliente encontre o equipamento ideal para o seu projeto,
+                            com suporte e orientação de quem entende do setor.
+                        </p>
+                        <ul class="about-list">
+                            <li>✔ Atendimento personalizado e rápido</li>
+                            <li>✔ Equipamentos bem cuidados e prontos para uso</li>
+                            <li>✔ Soluções para obras, reformas e manutenção</li>
+                        </ul>
+                    </div>
+                    <div class="about-card">
+                        <h3>Por que escolher a Recanto?</h3>
+                        <p>
+                            Porque acreditamos que cada obra merece planejamento, eficiência e
+                            uma parceria de confiança. Nosso foco é entregar mais do que um
+                            equipamento: entregar tranquilidade para você concluir seu projeto
+                            com segurança e qualidade.
+                        </p>
+                        <p>
+                            Seja para pequenas reformas ou grandes demandas, estamos aqui para
+                            ajudar com profissionalismo, dedicação e um atendimento que valoriza
+                            cada cliente.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="locacao" class="info-section reveal">
+                <h2>Locação de Equipamentos</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Equipamentos disponíveis</h3>
+                        <p>
+                            Oferecemos locação de equipamentos para construção e reforma, com
+                            opções ideais para diferentes necessidades do seu projeto.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Vantagens</h3>
+                        <p>
+                            Agilidade na entrega, equipe preparada e equipamentos revisados,
+                            garantindo mais praticidade e segurança para o seu trabalho.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="produtos" class="info-section reveal">
+                <h2>Produtos e Equipamentos</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="Assets/fotos/BETONEIRAS.webp" alt="Betoneira" />
+                        <h3>Betoneiras</h3>
+                        <p>Ideal para trabalhos rápidos e eficientes em obras e reformas.</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="Assets/fotos/MARTELETES.webp" alt="Martelete" />
+                        <h3>Marteletes</h3>
+                        <p>Perfeitos para demolir, quebrar e preparar superfícies.</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="Assets/fotos/PERFURADORES-DE-SOLO.webp" alt="Perfurador de solo" />
+                        <h3>Perfuradores de Solo</h3>
+                        <p>Realiza perfurações para plantio, cultivo de hortaliças, plantas (mudas) e instalações de mourões.</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="Assets/fotos/Compactador-de-Solo.webp" alt="Compactador de Solo" />
+                        <h3>Compactadores</h3>
+                        <p>Garantem melhor nivelamento e compactação do solo.</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="Assets/fotos/PLACA-VIBRATÓRIA.webp" alt="Placa Vibratória" />
+                        <h3>Placa Vibratória</h3>
+                        <p>Indicado para acabamento e nivelamento de superfícies.</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="Assets/fotos/Equipamentos-diversos.webp" alt="Equipamentos diversos" />
+                        <h3>Outros Equipamentos</h3>
+                        <p>Equipamentos variados para atender às suas necessidades.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="catalogo" class="catalog-section reveal">
+                <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--gold); margin-bottom: 0.5rem;">Nosso Catálogo</h2>
+                <p style="color: #d8d8d8; margin-bottom: 1rem;">Equipamentos disponíveis para locação com qualidade e confiabilidade.</p>
+                <div class="catalog-grid">
+                    <div class="catalog-card">
+                        <img src="Assets/fotos/BETONEIRAS.webp" alt="Betoneira" />
+                        <h3>Betoneira</h3>
+                        <p>Perfeita para misturar concreto e argamassa com praticidade.</p>
+                        <table>
+                            <tr>
+                                <td>Diária à Partir de:</td>
+                                <td>R$ 14,00</td>
+                            </tr>
+                        </table>
+
+                    </div>
+                    <div class="catalog-card">
+                        <img src="Assets/fotos/PERFURADORES-DE-SOLO.webp" alt="Perfurador de solo" />
+                        <h3>Perfurador de Solo</h3>
+                        <p>É utilizado na abertura de buracos para a instalação de postes, cercas, mourões, estacas, brocas e fundações leves.</p>
+                        <table>
+                            <tr>
+                                <td>Diária à Partir de:</td>
+                                <td>R$ 75,00</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="catalog-card">
+                        <img src="Assets/fotos/MARTELETES.webp" alt="Martelete" />
+                        <h3>Martelete</h3>
+                        <p>Excelente para demolições e trabalhos de impacto em obras.</p>
+                        <table>
+                            <tr>
+                                <td>Diária à Partir de:</td>
+                                <td>R$ 45,00</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="catalog-card">
+                        <img src="Assets/fotos/Compactador-e-Placa-Vibratória.webp" alt="Compactador e Placa Vibratória" />
+                        <h3>Compactador e Placa Vibratória</h3>
+                        <p>Compactar e nivelar superfícies.</p>
+                        <table>
+                            <tr>
+                                <td>Diária à Partir de:</td>
+                                <td>R$ 140,00</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="catalog-card">
+                        <img src="Assets/fotos/Equipamentos-diversos.webp" alt="Diversos" />
+                        <h3>Equipamentos Diversos</h3>
+                        <p>Você encontra aqui uma ampla variedade de equipamentos para atender às suas necessidades.</p>
+                        <tr>
+                                <td>Consultar valor da diária de cada equipamento</td>
+                                
+                            </tr>
+
+                    </div>
+                    <div class="catalog-card">
+                        <img src="Assets/fotos/Vendas.webp" alt="Vendas" />
+                        <h3>Vendas</h3>
+                        <p>Oferecemos venda de materiais para construção e reforma, com opções ideais para diferentes necessidades do seu projeto.</p>
+                        <div class="info-card">
+                        <h3>Consulte o que precisa</h3>
+                                               
+                        <a class="whatsapp-float" href="https://wa.me/5582994298303?text=Olá,%20gostaria%20de%20mais%20informações!" target="_blank" rel="noopener">Clique aqui para mais informações</a>
+                    </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contato" class="info-section reveal">
+                <h2>Entre em Contato</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Atendimento</h3>
+                        <ul class="contact-list">
+                            <li>📍 Rua 19 de Setembro, 264 — Centro, Paripueira/AL</li>
+                            <li>📞 (82) 9 8826-5679</li>
+                            <li>📞 (82) 9 9429-8303</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>Solicite um orçamento</h3>
+                        <p>
+                            Para mais informações, fale conosco pelo WhatsApp e receba
+                            atendimento rápido com as melhores opções para sua obra.
+                        </p>
+                        <a class="whatsapp-float" href="https://wa.me/5582994298303?text=Olá,%20gostaria%20de%20mais%20informações!" target="_blank" rel="noopener">Clique aqui para conversar</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+
+        <section id="midia">
+                <h2><span class="icon">📸</span> Fotos e Vídeos</h2>
+
+           <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-e38b586d-dc64-4f49-aa39-392beecdb90c" data-elfsight-app-lazy>
+</div>
+        </section>
+        
+        <a href="#top" class="back-to-top" aria-label="Voltar ao topo">↑</a>
+    
+        <footer>
+            <p>&copy; 2026 Recanto do Construtor. Todos os direitos reservados.</p>
+
+            <div id="footer_content">
+                <div id="footer_contacts">
+                    <h2>RECANTO DO CONSTRUTOR</h2>
+                    <p>Aluguel de Equipamentos</p>
+                    <p>Rua 19 de Setembro, 264 — Centro, Paripueira/AL</p>
+
+                    <div id="footer_social_midia">
+                        <a href="#" class="footer_link" title="Instagram">
+                            <i class="fa-brands fa-instagram"></i> Instagram
+                        </a>
+                        <a href="mailto:contato@recantooconstrutor.com" class="footer_link" title="E-mail">
+                            <i class="fa-regular fa-envelope"></i> E-mail
+                        </a>
+                        <a href="https://wa.me/5582994298303" class="footer_link" title="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div id="footer_contact">
+                    <h2>Contato</h2>
+                    <p>📞 (82) 9 8826-5679</p>
+                    <p>📞 (82) 9 9429-8303</p>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
